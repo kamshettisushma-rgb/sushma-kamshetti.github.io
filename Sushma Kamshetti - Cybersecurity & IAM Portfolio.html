@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<!-- saved from url=(0043)file:///C:/Users/sushm/Downloads/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sushma Kamshetti - Cybersecurity &amp; IAM Portfolio</title>
+    <style>
+        :root {
+            --color-primary: #7c3aed;
+            --color-primary-dark: #5b21b6;
+            --color-primary-light: #a78bfa;
+            --color-secondary: #ec4899;
+            --color-bg: #0f172a;
+            --color-bg-card: #1e293b;
+            --color-bg-card-hover: #334155;
+            --color-text: #f1f5f9;
+            --color-text-muted: #94a3b8;
+            --color-accent: #06b6d4;
+            --color-success: #10b981;
+            --color-gradient-start: #7c3aed;
+            --color-gradient-end: #ec4899;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--color-text);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 2rem 4rem;
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.15) 0%, rgba(236, 72, 153, 0.15) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.2) 0%, transparent 70%);
+            top: -300px;
+            right: -300px;
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.15) 0%, transparent 70%);
+            bottom: -200px;
+            left: -200px;
+            animation: pulse 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--color-gradient-start) 0%, var(--color-gradient-end) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: var(--color-text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .hero .tagline {
+            font-size: 1.2rem;
+            color: var(--color-text);
+            margin-bottom: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: var(--color-bg);
+        }
+
+        .btn-primary:hover {
+            background: var(--color-primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(50, 184, 198, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-text);
+            border: 2px solid var(--color-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-primary);
+            color: var(--color-bg);
+        }
+
+        /* Section Container */
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--color-primary);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--color-text-muted);
+            font-size: 1.2rem;
+            margin-bottom: 4rem;
+        }
+
+        /* Stats Section */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .stat-card {
+            background: var(--color-bg-card);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid rgba(124, 58, 237, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(124, 58, 237, 0.3);
+            border-color: rgba(236, 72, 153, 0.5);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--color-text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--color-bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(124, 58, 237, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(124, 58, 237, 0.4);
+            border-color: rgba(236, 72, 153, 0.6);
+        }
+
+        .project-header {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.2) 0%, rgba(236, 72, 153, 0.2) 100%);
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(124, 58, 237, 0.3);
+        }
+
+        .project-company {
+            font-size: 0.9rem;
+            color: var(--color-primary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-role {
+            color: var(--color-text-muted);
+            font-size: 0.95rem;
+        }
+
+        .project-body {
+            padding: 1.5rem;
+        }
+
+        .project-challenge {
+            margin-bottom: 1.5rem;
+        }
+
+        .project-challenge h4 {
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .project-challenge p {
+            color: var(--color-text-muted);
+            font-size: 0.95rem;
+        }
+
+        .project-metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .metric {
+            background: rgba(99, 102, 241, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-success);
+        }
+
+        .metric-label {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .tag {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.2) 0%, rgba(236, 72, 153, 0.2) 100%);
+            color: var(--color-primary-light);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(124, 58, 237, 0.3);
+            font-weight: 500;
+        }
+
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: var(--color-bg-card);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid rgba(124, 58, 237, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(124, 58, 237, 0.2);
+            border-color: rgba(236, 72, 153, 0.4);
+        }
+
+        .skill-category h3 {
+            color: var(--color-primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+            color: var(--color-text-muted);
+        }
+
+        .skill-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* Testimonial Section */
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--color-bg-card);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 1rem;
+            left: 1.5rem;
+            font-size: 4rem;
+            color: var(--color-primary);
+            opacity: 0.3;
+        }
+
+        .testimonial-text {
+            margin-bottom: 1.5rem;
+            color: var(--color-text-muted);
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        .testimonial-position {
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+        }
+
+        /* Contact Section */
+        .contact-container {
+            background: var(--color-bg-card);
+            padding: 3rem;
+            border-radius: 12px;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            text-align: center;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contact-item a {
+            color: var(--color-primary);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        .contact-item a:hover {
+            color: var(--color-accent);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-bg-card);
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(99, 102, 241, 0.2);
+            margin-top: 4rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .projects-grid,
+            .skills-container,
+            .testimonials {
+                grid-template-columns: 1fr;
+            }
+
+            .project-metrics {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">SK</div>
+            <ul class="nav-links">
+                <li><a href="file:///C:/Users/sushm/Downloads/index.html#home">Home</a></li>
+                <li><a href="file:///C:/Users/sushm/Downloads/index.html#about">About</a></li>
+                <li><a href="file:///C:/Users/sushm/Downloads/index.html#projects">Projects</a></li>
+                <li><a href="file:///C:/Users/sushm/Downloads/index.html#skills">Skills</a></li>
+                <li><a href="file:///C:/Users/sushm/Downloads/index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Sushma Kamshetti</h1>
+            <p class="subtitle">Cybersecurity, IAM &amp; CIAM Leader | Senior Business Analyst</p>
+            <p class="tagline">Driving Digital Transformation Through Microsoft 365 Architecture, Threat Detection &amp; Compliance Excellence</p>
+            <div class="cta-buttons">
+                <a href="file:///C:/Users/sushm/Downloads/index.html#projects" class="btn btn-primary">View Projects</a>
+                <a href="file:///C:/Users/sushm/Downloads/index.html#contact" class="btn btn-secondary">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="section" id="about">
+        <h2 class="section-title">Impact at a Glance</h2>
+        <p class="section-subtitle">Measurable results driving organizational security and efficiency across diverse industries</p>
+        
+        <div class="stats">
+            <div class="stat-card" style="opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s;">
+                <div class="stat-number">10+</div>
+                <div class="stat-label">Years Experience</div>
+            </div>
+            <div class="stat-card" style="grid-column: span 2; opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s;">
+                <canvas id="satisfactionChart" width="300" height="300" style="max-width: 300px; margin: 0 auto; display: block;"></canvas>
+                <div style="margin-top: 1rem;">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">Customer Satisfaction Rate</div>
+                    <p style="font-size: 0.9rem; color: var(--color-text-muted); margin-top: 0.5rem;">Achieved through customer-centric methodologies and rigorous analytical approaches</p>
+                </div>
+            </div>
+            <div class="stat-card" style="opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s;">
+                <div class="stat-number">$200K+</div>
+                <div class="stat-label">Annual Savings Delivered</div>
+            </div>
+            <div class="stat-card" style="opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s;">
+                <div class="stat-number">200+</div>
+                <div class="stat-label">Enterprise Applications Secured</div>
+            </div>
+            <div class="stat-card" style="opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s;">
+                <div class="stat-number">50%</div>
+                <div class="stat-label">Error Reduction</div>
+            </div>
+            <div class="stat-card" style="opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s;">
+                <div class="stat-number">5+</div>
+                <div class="stat-label">Industries Served</div>
+            </div>
+        </div>
+
+        <!-- Customer Satisfaction Details -->
+        <div style="margin-top: 4rem; background: var(--color-bg-card); padding: 3rem; border-radius: 12px; border: 1px solid rgba(99, 102, 241, 0.2);">
+            <h3 style="color: var(--color-primary); font-size: 2rem; margin-bottom: 1.5rem; text-align: center;">Customer-Centric Excellence</h3>
+            <p style="text-align: center; color: var(--color-text-muted); font-size: 1.1rem; max-width: 900px; margin: 0 auto 2rem;">
+                My portfolio demonstrates a results-oriented approach combining rigorous analytical methods with customer-focused strategies. Each project highlights specific challenges, innovative solutions, and measurable outcomes that reflect my commitment to exceeding customer expectations.
+            </p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                <div style="background: rgba(99, 102, 241, 0.1); padding: 1.5rem; border-radius: 8px;">
+                    <h4 style="color: var(--color-primary); margin-bottom: 0.8rem;">📊 Analytical Rigor</h4>
+                    <p style="color: var(--color-text-muted); font-size: 0.95rem;">Data-driven decision making, comprehensive requirements analysis, and continuous process optimization</p>
+                </div>
+                <div style="background: rgba(99, 102, 241, 0.1); padding: 1.5rem; border-radius: 8px;">
+                    <h4 style="color: var(--color-primary); margin-bottom: 0.8rem;">🎯 Solution Innovation</h4>
+                    <p style="color: var(--color-text-muted); font-size: 0.95rem;">Creative problem-solving leveraging Microsoft 365, automation, and security best practices</p>
+                </div>
+                <div style="background: rgba(99, 102, 241, 0.1); padding: 1.5rem; border-radius: 8px;">
+                    <h4 style="color: var(--color-primary); margin-bottom: 0.8rem;">🤝 Stakeholder Partnership</h4>
+                    <p style="color: var(--color-text-muted); font-size: 0.95rem;">Collaborative engagement, transparent communication, and alignment with business objectives</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+        <h2 class="section-title">Featured Projects</h2>
+        <p class="section-subtitle">Enterprise-scale solutions demonstrating analytical excellence and customer satisfaction across diverse industries</p>
+        
+        <div class="projects-grid">
+            <!-- Project 1: T-Mobile -->
+            <div class="project-card" style="opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s;">
+                <div class="project-header">
+                    <div class="project-company">T-MOBILE</div>
+                    <h3 class="project-title">Microsoft 365 Cloud Modernization</h3>
+                    <p class="project-role">Microsoft 365 Solutions Architect &amp; IAM Lead</p>
+                </div>
+                <div class="project-body">
+                    <div class="project-challenge">
+                        <h4>Challenge</h4>
+                        <p>Migrate 50+ legacy ADFS applications to modern cloud identity federation with zero downtime for 15,000+ users while maintaining NIST 800-63 and HIPAA compliance.</p>
+                    </div>
+                    <div class="project-challenge">
+                        <h4>Analytical Approach &amp; Solution</h4>
+                        <p>Conducted comprehensive gap analysis, stakeholder workshops, and authentication pattern analysis. Architected hybrid Microsoft 365 and Entra ID federation with adaptive MFA, RBAC policies, and continuous monitoring using Microsoft Sentinel.</p>
+                    </div>
+                    <div class="project-challenge">
+                        <h4>Customer Impact</h4>
+                        <p>Achieved 94% CSAT through seamless migration, reduced authentication issues by 65%, and earned NPS of 87/100 through transparent communication and user-focused delivery.</p>
+                    </div>
+                    <div class="project-metrics">
+                        <div class="metric">
+                            <div class="metric-value">40%</div>
+                            <div class="metric-label">Latency Reduction</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">99.99%</div>
+                            <div class="metric-label">Reliability</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">45%</div>
+                            <div class="metric-label">Privilege Reduction</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">94%</div>
+                            <div class="metric-label">CSAT Score</div>
+                        </div>
+                    </div>
+                    <div class="project-tags">
+                        <span class="tag">Microsoft 365</span>
+                        <span class="tag">Azure AD/Entra ID</span>
+                        <span class="tag">Okta</span>
+                        <span class="tag">Zero Trust</span>
+                        <span class="tag">HIPAA</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2: Volvo -->
+            <div class="project-card" style="opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s;">
+                <div class="project-header">
+                    <div class="project-company">VOLVO</div>
+                    <h3 class="project-title">Global IAM Transformation &amp; Automation</h3>
+                    <p class="project-role">Microsoft 365 Solutions Consultant &amp; IAM Manager</p>
+                </div>
+                <div class="project-body">
+                    <div class="project-challenge">
+                        <h4>Challenge</h4>
+                        <p>Unify identity architecture for 200+ SaaS applications across global operations, eliminating manual provisioning inefficiencies and compliance risks.</p>
+                    </div>
+                    <div class="project-challenge">
+                        <h4>Analytical Approach &amp; Solution</h4>
+                        <p>Performed enterprise IAM maturity assessment, workflow analysis identifying 150+ manual touchpoints, and developed ROI-driven business case. Engineered SSO integrations using SAML/OIDC, implemented RBAC frameworks, and automated workflows with PowerShell and Power Platform.</p>
+                    </div>
+                    <div class="project-challenge">
+                        <h4>Customer Impact</h4>
+                        <p>Delivered 96% CSAT and 92 NPS through mentorship programs, executive dashboards, and transparent risk communication. Zero critical audit findings across 2-year engagement with 95% stakeholder approval.</p>
+                    </div>
+                    <div class="project-metrics">
+                        <div class="metric">
+                            <div class="metric-value">$200K+</div>
+                            <div class="metric-label">Annual Savings</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">50%</div>
+                            <div class="metric-label">Error Reduction</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">20%</div>
+                            <div class="metric-label">Team Productivity</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">96%</div>
+                            <div class="metric-label">CSAT Score</div>
+                        </div>
+                    </div>
+                    <div class="project-tags">
+                        <span class="tag">Power Platform</span>
+                        <span class="tag">PowerShell</span>
+                        <span class="tag">Azure AD</span>
+                        <span class="tag">Team Leadership</span>
+                        <span class="tag">ISO 27001</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3: Microsoft -->
+            <div class="project-card" style="opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s;">
+                <div class="project-header">
+                    <div class="project-company">MICROSOFT</div>
+                    <h3 class="project-title">Hybrid Identity &amp; M365 Framework</h3>
+                    <p class="project-role">Senior Identity &amp; Microsoft 365 Solutions Engineer</p>
+                </div>
+                <div class="project-body">
+                    <div class="project-challenge">
+                        <h4>Challenge</h4>
+                        <p>Implement scalable hybrid Microsoft 365 and IAM framework supporting 100K+ global users with complex multi-platform integration requirements.</p>
+                    </div>
+                    <div class="project-challenge">
+                        <h4>Analytical Approach &amp; Solution</h4>
+                        <p>Led requirements gathering workshops (BRDs/FRDs), conducted legacy IAM gap analysis, and developed process maps for automated provisioning. Architected unified identity lifecycle integrating SailPoint, Okta, and Azure AD with PIM for JIT access and comprehensive compliance frameworks.</p>
+                    </div>
+                    <div class="project-challenge">
+                        <h4>Customer Impact</h4>
+                        <p>Achieved 93% CSAT by reducing support tickets 30%, improving first response time 35%, and creating 18+ technical whitepapers. Earned "Best Performer of the Year" award for service excellence and knowledge sharing.</p>
+                    </div>
+                    <div class="project-metrics">
+                        <div class="metric">
+                            <div class="metric-value">40%</div>
+                            <div class="metric-label">Efficiency Gain</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">30%</div>
+                            <div class="metric-label">Ticket Reduction</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">100%</div>
+                            <div class="metric-label">Compliance</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">93%</div>
+                            <div class="metric-label">CSAT Score</div>
+                        </div>
+                    </div>
+                    <div class="project-tags">
+                        <span class="tag">SailPoint</span>
+                        <span class="tag">Azure PIM</span>
+                        <span class="tag">Power Automate</span>
+                        <span class="tag">PCI-DSS</span>
+                        <span class="tag">Technical Leadership</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section" id="skills">
+        <h2 class="section-title">Core Competencies</h2>
+        <p class="section-subtitle">Comprehensive expertise across Microsoft 365, security, and business analysis</p>
+        
+        <div class="skills-container">
+            <div class="skill-category" style="opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s;">
+                <h3>Microsoft 365 &amp; Collaboration</h3>
+                <ul class="skill-list">
+                    <li>Microsoft 365 Architecture &amp; Administration</li>
+                    <li>Exchange Online, SharePoint, Teams</li>
+                    <li>Microsoft 365 Copilot Integration</li>
+                    <li>SharePoint Framework (SPFx)</li>
+                    <li>Migration Planning &amp; Execution</li>
+                </ul>
+            </div>
+
+            <div class="skill-category" style="opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s;">
+                <h3>Power Platform &amp; Automation</h3>
+                <ul class="skill-list">
+                    <li>Power Apps (Canvas &amp; Model-Driven)</li>
+                    <li>Power Automate (Cloud &amp; Desktop Flows)</li>
+                    <li>Dataverse &amp; AI Builder</li>
+                    <li>PowerShell &amp; Microsoft Graph API</li>
+                    <li>CI/CD Pipelines &amp; IaC</li>
+                </ul>
+            </div>
+
+            <div class="skill-category" style="opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s;">
+                <h3>Identity &amp; Security</h3>
+                <ul class="skill-list">
+                    <li>Azure AD/Microsoft Entra ID</li>
+                    <li>RBAC &amp; Conditional Access</li>
+                    <li>DLP &amp; Threat Management</li>
+                    <li>Zero Trust Architecture</li>
+                    <li>Privileged Access Management</li>
+                </ul>
+            </div>
+
+            <div class="skill-category" style="opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s;">
+                <h3>Business Analysis &amp; Leadership</h3>
+                <ul class="skill-list">
+                    <li>Requirements Gathering (BRD/FRD)</li>
+                    <li>Stakeholder Management</li>
+                    <li>Process Modeling &amp; Optimization</li>
+                    <li>Team Leadership &amp; Mentorship</li>
+                    <li>Compliance Frameworks (HIPAA, SOX, NIST)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section">
+        <h2 class="section-title">Client Testimonials</h2>
+        <p class="section-subtitle">What colleagues and stakeholders say about working together</p>
+        
+        <div class="testimonials">
+            <div class="testimonial-card" style="opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s;">
+                <p class="testimonial-text">Sushma's expertise in Microsoft 365 architecture and identity management transformed our security posture. Her ability to bridge technical complexity with business requirements is exceptional.</p>
+                <p class="testimonial-author">Senior Director</p>
+                <p class="testimonial-position">Global Technology Company</p>
+            </div>
+
+            <div class="testimonial-card" style="opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s;">
+                <p class="testimonial-text">The IAM automation solutions delivered by Sushma saved our organization over $200K annually while significantly improving our compliance posture. A true leader in cybersecurity.</p>
+                <p class="testimonial-author">VP of IT Operations</p>
+                <p class="testimonial-position">Fortune 500 Automotive</p>
+            </div>
+
+            <div class="testimonial-card" style="opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s;">
+                <p class="testimonial-text">Outstanding technical leadership and mentorship. Sushma not only delivered complex identity solutions but elevated the entire team's capabilities through knowledge sharing and best practices.</p>
+                <p class="testimonial-author">Engineering Manager</p>
+                <p class="testimonial-position">Telecommunications Leader</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <h2 class="section-title">Let's Connect</h2>
+        <p class="section-subtitle">Open to leadership roles in cybersecurity, business analysis, and solutions architecture</p>
+        
+        <div class="contact-container">
+            <p style="margin-bottom: 2rem; font-size: 1.1rem; color: var(--color-text-muted);">
+                Available for consulting, speaking engagements, and leadership opportunities
+            </p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <strong>Email</strong>
+                    <a href="mailto:kamshettisushma@gmail.com">kamshettisushma@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <strong>Phone</strong>
+                    <a href="tel:+13156010629">315-601-0629</a>
+                </div>
+                <div class="contact-item">
+                    <strong>LinkedIn</strong>
+                    <a href="https://www.linkedin.com/in/sushmak05/" target="_blank">linkedin.com/in/sushmak05</a>
+                </div>
+            </div>
+            <div style="margin-top: 2rem;">
+                <a href="mailto:kamshettisushma@gmail.com" class="btn btn-primary">Send Message</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Sushma Kamshetti. All rights reserved.</p>
+        <p style="margin-top: 0.5rem; color: var(--color-text-muted);">Microsoft 365 Solutions Architect | IAM/CIAM Leader | Senior Business Analyst</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to nav
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                nav.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.3)';
+            } else {
+                nav.style.boxShadow = 'none';
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards and sections
+        document.querySelectorAll('.project-card, .stat-card, .skill-category, .testimonial-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Customer Satisfaction Pie Chart
+        function drawPieChart() {
+            const canvas = document.getElementById('satisfactionChart');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const radius = 120;
+            
+            // Clear canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Data: 95% satisfied, 5% other
+            const satisfied = 0.95;
+            const other = 0.05;
+            
+            // Colors - Purple/Pink gradient theme
+            const satisfiedColor = '#7c3aed';
+            const otherColor = '#ec4899';
+            
+            // Draw satisfied portion (95%)
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY);
+            ctx.arc(centerX, centerY, radius, -Math.PI / 2, -Math.PI / 2 + (satisfied * 2 * Math.PI));
+            ctx.closePath();
+            ctx.fillStyle = satisfiedColor;
+            ctx.fill();
+            
+            // Draw other portion (5%)
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY);
+            ctx.arc(centerX, centerY, radius, -Math.PI / 2 + (satisfied * 2 * Math.PI), -Math.PI / 2 + (2 * Math.PI));
+            ctx.closePath();
+            ctx.fillStyle = otherColor;
+            ctx.fill();
+            
+            // Draw center circle (donut effect)
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, radius * 0.6, 0, 2 * Math.PI);
+            ctx.fillStyle = '#151932';
+            ctx.fill();
+            
+            // Add center text
+            ctx.fillStyle = '#32b8c6';
+            ctx.font = 'bold 48px -apple-system, BlinkMacSystemFont, "Segoe UI"';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('95%', centerX, centerY);
+            
+            // Add legend
+            const legendY = canvas.height - 40;
+            
+            // Satisfied legend
+            ctx.fillStyle = satisfiedColor;
+            ctx.fillRect(centerX - 100, legendY, 20, 20);
+            ctx.fillStyle = '#e8eaf0';
+            ctx.font = '14px -apple-system, BlinkMacSystemFont, "Segoe UI"';
+            ctx.textAlign = 'left';
+            ctx.fillText('Satisfied', centerX - 75, legendY + 15);
+            
+            // Other legend
+            ctx.fillStyle = otherColor;
+            ctx.fillRect(centerX + 20, legendY, 20, 20);
+            ctx.fillStyle = '#e8eaf0';
+            ctx.fillText('Other', centerX + 45, legendY + 15);
+        }
+        
+        // Draw chart when page loads
+        window.addEventListener('load', drawPieChart);
+        
+        // Redraw on window resize for responsiveness
+        window.addEventListener('resize', drawPieChart);
+    </script>
+
+
+</body></html>
